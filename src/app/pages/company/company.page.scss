@@ -2,7 +2,6 @@
   display: grid;
   gap: 14px;
   padding: calc(var(--top-h) + 4px) 24px 28px var(--side-offset);
-  max-width: calc(1360px + var(--side-offset));
 }
 
 [id] {
