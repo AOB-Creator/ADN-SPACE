@@ -1,112 +1,56 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../i18n/i18n.service';
-import { HeroComponent } from '../../sections/hero/hero.component';
-import { AboutComponent } from '../../sections/about/about.component';
-import { ApplicationsComponent } from '../../sections/applications/applications.component';
-import { PartnersComponent } from '../../sections/partners/partners.component';
-import { DirectoryComponent } from '../../sections/directory/directory.component';
-import { SpecsComponent } from '../../sections/specs/specs.component';
-import { DecreesComponent } from '../../sections/decrees/decrees.component';
-import { FoundersComponent } from '../../sections/founders/founders.component';
-import { RelevanceComponent } from '../../sections/relevance/relevance.component';
-import { ContactComponent } from '../../sections/contact/contact.component';
-import { FooterComponent } from '../../sections/footer/footer.component';
+import { IconComponent, IconName } from '../../shared/icon.component';
+import { DroneViewerComponent } from '../../shared/ui/drone-viewer.component';
 
+const DIRECTORY_URL =
+  'https://docs.google.com/spreadsheets/d/13C05zmlQQZLwj3fLzx6XHCy1RQ6FzvF0r_nnRV8pJxQ/edit?usp=sharing';
+
+const PARTNER_LOGOS = [1, 2, 3, 4, 5, 6, 8, 9].map((n) => `/images/partner${n}.png`);
+
+/** Company profile rendered with the same panels, pills and KPI tiles as the ops dashboard. */
 @Component({
   selector: 'app-company-page',
   standalone: true,
-  imports: [
-    RouterLink,
-    HeroComponent,
-    AboutComponent,
-    ApplicationsComponent,
-    PartnersComponent,
-    DirectoryComponent,
-    SpecsComponent,
-    DecreesComponent,
-    FoundersComponent,
-    RelevanceComponent,
-    ContactComponent,
-    FooterComponent,
-  ],
+  imports: [RouterLink, IconComponent, DroneViewerComponent],
+  templateUrl: './company.page.html',
+  styleUrl: './company.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <nav class="chips" aria-label="ADN-SPACE">
-      @for (link of links; track link.id) {
-        <a routerLink="/company" [fragment]="link.id">{{ i18n.t().nav.links[link.key] }}</a>
-      }
-    </nav>
-    <div class="sections">
-      <app-hero />
-      <app-about />
-      <app-applications />
-      <app-partners />
-      <app-directory />
-      <app-specs />
-      <app-decrees />
-      <app-founders />
-      <app-relevance />
-      <app-contact />
-    </div>
-    <app-footer />
-  `,
-  styles: `
-    :host {
-      display: block;
-      padding-left: 92px;
-    }
-    .chips {
-      position: sticky;
-      top: 88px;
-      z-index: 20;
-      display: flex;
-      gap: 0.4rem;
-      width: min(1240px, 100% - 3rem);
-      margin: 88px auto 0;
-      padding: 0.35rem;
-      overflow-x: auto;
-      border-radius: 14px;
-      background: color-mix(in srgb, var(--bg-elevated) 85%, transparent);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-xs);
-      scrollbar-width: none;
-    }
-    .chips a {
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      color: var(--text-mid);
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
-    }
-    .chips a:hover {
-      background: var(--bg-raise);
-      color: var(--text-hi);
-    }
-    .sections > *:nth-child(even) {
-      background: linear-gradient(180deg, transparent, var(--stripe) 20%, var(--stripe) 80%, transparent);
-    }
-    @media (max-width: 899px) {
-      :host {
-        padding-left: 0;
-      }
-      .chips {
-        top: 72px;
-        margin-top: 0.5rem;
-      }
-    }
-  `,
 })
 export class CompanyPage {
   protected readonly i18n = inject(I18nService);
-  protected readonly links = [
-    { id: 'about', key: 'about' as const },
-    { id: 'applications', key: 'applications' as const },
-    { id: 'partners', key: 'partners' as const },
-    { id: 'technology', key: 'technology' as const },
-    { id: 'founders', key: 'founders' as const },
-    { id: 'contact', key: 'contact' as const },
+  protected readonly year = new Date().getFullYear();
+  protected readonly email = 'business.alpamis@gmail.com';
+  protected readonly directoryUrl = DIRECTORY_URL;
+  protected readonly logos = PARTNER_LOGOS;
+
+  protected readonly nav = [
+    { id: 'about', key: 'about' as const, icon: 'building' as IconName },
+    { id: 'applications', key: 'applications' as const, icon: 'grid' as IconName },
+    { id: 'technology', key: 'technology' as const, icon: 'cpu' as IconName },
+    { id: 'partners', key: 'partners' as const, icon: 'handshake' as IconName },
+    { id: 'founders', key: 'founders' as const, icon: 'user' as IconName },
+    { id: 'contact', key: 'contact' as const, icon: 'mail' as IconName },
   ];
+
+  /** Icons by index of `applications.items`. */
+  protected readonly appIcons: IconName[] = ['flame', 'leaf', 'building', 'shield', 'globe', 'package'];
+  /** Icons by index of `relevance.sections`. */
+  protected readonly relevanceIcons: IconName[] = ['leaf', 'shield', 'building', 'sparkle', 'globe'];
+  /** Tones by index of `decrees.items`. */
+  protected readonly decreeTones = ['accent', 'success', 'warning', 'danger'] as const;
+
+  protected readonly founderPhotos = ['/images/Alpamis.jpg', '/images/NIKO.jpg'];
+
+  protected readonly socials: { label: string; href: string; icon: IconName }[] = [
+    { label: 'Email', href: `mailto:${this.email}`, icon: 'mail' },
+    { label: 'GitHub', href: 'https://github.com/AOB-Creator', icon: 'github' },
+  ];
+
+  /** Two-letter monogram from the brand word of a partner's legal name. */
+  protected monogram(name: string): string {
+    const word = name.replace(/^Shenzhen\s+/i, '').split(/\s+/)[0] ?? name;
+    return word.slice(0, 2).toUpperCase();
+  }
 }
