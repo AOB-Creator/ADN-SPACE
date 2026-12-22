@@ -1,0 +1,281 @@
+@let c = i18n.t();
+
+<nav class="tabs seg" aria-label="ADN-SPACE">
+  @for (link of nav; track link.id) {
+    <a routerLink="/company" [fragment]="link.id"><app-icon [name]="link.icon" />{{ c.nav.links[link.key] }}</a>
+  }
+</nav>
+
+<!-- hero ------------------------------------------------------------------>
+<section class="hero panel" id="about">
+  <div class="hero__copy">
+    <span class="pill pill--accent"><span class="live"></span>{{ c.hero.eyebrow }}</span>
+    <h2>
+      {{ c.hero.titleLine1 }}
+      <em>{{ c.hero.titleLine2 }}</em>
+    </h2>
+    <p>{{ c.hero.lede }}</p>
+    <div class="hero__actions">
+      <a class="btn-sm btn-sm--primary" routerLink="/company" fragment="technology">
+        <app-icon name="cpu" />{{ c.hero.ctaPrimary }}
+      </a>
+      <a class="btn-sm" [href]="'mailto:' + email"><app-icon name="mail" />{{ c.hero.ctaSecondary }}</a>
+    </div>
+  </div>
+  <div class="hero__viewer">
+    <app-drone-viewer model="Falcon-X2" variant="white" [spinning]="true" />
+    <span class="hero__tag pill"><app-icon name="rotate" />Falcon ADN X2</span>
+  </div>
+</section>
+
+<!-- KPIs ------------------------------------------------------------------>
+<section class="kpis">
+  <div class="kpi panel">
+    <span><app-icon name="calendar" />{{ c.hero.stats.founded }}</span>
+    <b class="num">2024</b>
+  </div>
+  <div class="kpi panel">
+    <span><app-icon name="route" />{{ c.hero.stats.maxRange }}</span>
+    <b class="num">15<small> km</small></b>
+  </div>
+  <div class="kpi panel">
+    <span><app-icon name="clock" />{{ c.hero.stats.flightTime }}</span>
+    <b class="num">55<small> min</small></b>
+  </div>
+  <div class="kpi panel">
+    <span><app-icon name="handshake" />{{ c.hero.stats.partners }}</span>
+    <b class="num">3<small>+</small></b>
+  </div>
+  <div class="kpi panel">
+    <span><app-icon name="layers" />{{ c.about.stats[3].label }}</span>
+    <b class="num">6<small>+</small></b>
+  </div>
+</section>
+
+<!-- about ----------------------------------------------------------------->
+<section class="row row--about">
+  <article class="panel card">
+    <header class="panel__head">
+      <h3>{{ c.about.eyebrow }}</h3>
+      <span class="pill">ADN‑SPACE Lab</span>
+    </header>
+    <div class="card__body prose">
+      <p class="lead">{{ c.about.titleStart }} <em>{{ c.about.titleHighlight }}</em></p>
+      <p [innerHTML]="c.about.ledeHtml"></p>
+      <p [innerHTML]="c.about.paragraphHtml"></p>
+    </div>
+  </article>
+
+  <aside class="panel card">
+    <header class="panel__head"><h3>ADN‑SPACE</h3></header>
+    <dl class="facts">
+      @for (f of c.about.facts; track f.label) {
+        <div>
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+  </aside>
+</section>
+
+<!-- applications ---------------------------------------------------------->
+<section class="panel card" id="applications">
+  <header class="panel__head">
+    <div>
+      <h3>{{ c.applications.eyebrow }}</h3>
+      <p class="sub">{{ c.applications.titleStart }} {{ c.applications.titleHighlight }}</p>
+    </div>
+    <span class="pill num">{{ c.applications.items.length }}</span>
+  </header>
+  <ul class="apps">
+    @for (a of c.applications.items; track a.title; let i = $index) {
+      <li class="tile">
+        <span class="tile__icon"><app-icon [name]="appIcons[i]" /></span>
+        <div>
+          <h4>{{ a.title }}</h4>
+          <p>{{ a.description }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- technology ------------------------------------------------------------>
+<section class="row row--tech" id="technology">
+  <article class="panel card">
+    <header class="panel__head">
+      <div>
+        <h3>{{ c.specs.tableTitle }}</h3>
+        <p class="sub">{{ c.specs.eyebrow }}</p>
+      </div>
+      <span class="pill"><app-icon name="cpu" />{{ c.specs.items.length }}</span>
+    </header>
+    <p class="card__intro">{{ c.specs.description }}</p>
+    <div class="table">
+      <div class="table__row table__row--head">
+        <span>{{ c.specs.tableHeaders.model }}</span>
+        <span>{{ c.specs.tableHeaders.specs }}</span>
+      </div>
+      @for (s of c.specs.items; track s.model) {
+        <div class="table__row">
+          <span class="model"><app-icon name="drone" />{{ s.model }}</span>
+          <span class="chips">
+            @for (part of s.specs.split(', '); track $index) {
+              <i>{{ part }}</i>
+            }
+          </span>
+        </div>
+      }
+    </div>
+  </article>
+
+  <aside class="panel card">
+    <header class="panel__head">
+      <div>
+        <h3>{{ c.directory.eyebrow }}</h3>
+        <p class="sub">{{ c.directory.titleStart }} {{ c.directory.titleHighlight }} {{ c.directory.titleEnd }}</p>
+      </div>
+    </header>
+    <p class="card__intro">{{ c.directory.description }}</p>
+    <ul class="cats">
+      @for (cat of c.directory.categories; track cat) {
+        <li>{{ cat }}</li>
+      }
+    </ul>
+    <div class="card__foot">
+      <a class="btn-sm btn-sm--dark" [href]="directoryUrl" target="_blank" rel="noopener">
+        {{ c.directory.cta }}<app-icon name="external" />
+      </a>
+    </div>
+  </aside>
+</section>
+
+<!-- partners -------------------------------------------------------------->
+<section class="panel card" id="partners">
+  <header class="panel__head">
+    <div>
+      <h3>{{ c.partners.eyebrow }}</h3>
+      <p class="sub">{{ c.partners.titleStart }} {{ c.partners.titleHighlight }} {{ c.partners.titleEnd }}</p>
+    </div>
+  </header>
+  <p class="card__intro">{{ c.partners.lede }}</p>
+  <ul class="partners">
+    @for (p of c.partners.items; track p.name) {
+      <li class="tile">
+        <span class="tile__mono">{{ monogram(p.name) }}</span>
+        <div>
+          <h4>{{ p.name }}</h4>
+          <p>{{ p.detail }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+  <p class="label">{{ c.partners.marqueeLabel }}</p>
+  <ul class="logos">
+    @for (src of logos; track src) {
+      <li><img [src]="src" alt="" loading="lazy" /></li>
+    }
+  </ul>
+</section>
+
+<!-- decrees --------------------------------------------------------------->
+<section class="row row--policy">
+  <article class="panel card">
+    <header class="panel__head">
+      <div>
+        <h3>{{ c.decrees.eyebrow }}</h3>
+        <p class="sub">{{ c.decrees.titleStart }} {{ c.decrees.titleHighlight }}</p>
+      </div>
+    </header>
+    <ol class="timeline">
+      @for (d of c.decrees.items; track d.title; let i = $index) {
+        <li [attr.data-tone]="decreeTones[i]">
+          <span class="timeline__dot"></span>
+          <div>
+            <span class="pill"><app-icon name="calendar" />{{ d.date }}</span>
+            <h4>{{ d.title }}</h4>
+            <p>{{ d.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </article>
+
+  <aside class="vision panel">
+    <span class="vision__eyebrow">{{ c.decrees.visionEyebrow }}</span>
+    <h3>{{ c.decrees.visionTitle }}</h3>
+    <p>{{ c.decrees.visionText }}</p>
+    <svg class="vision__art" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 100 C40 90 60 40 100 50 S160 20 200 10" />
+      <path d="M0 110 C50 105 80 70 120 72 S170 50 200 44" />
+          </svg>
+  </aside>
+</section>
+
+<!-- relevance ------------------------------------------------------------->
+<section class="panel card">
+  <header class="panel__head">
+    <div>
+      <h3>{{ c.relevance.eyebrow }}</h3>
+      <p class="sub">{{ c.relevance.titleStart }} {{ c.relevance.titleHighlight }}</p>
+    </div>
+  </header>
+  <p class="card__intro">{{ c.relevance.intro }}</p>
+  <div class="reasons">
+    @for (r of c.relevance.sections; track r.title; let i = $index) {
+      <article class="reason">
+        <span class="tile__icon"><app-icon [name]="relevanceIcons[i]" /></span>
+        <h4>{{ r.title }}</h4>
+        <p>{{ r.intro }}</p>
+        <ul>
+          @for (pt of r.points; track pt) {
+            <li><app-icon name="check" />{{ pt }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- founders + contact ---------------------------------------------------->
+<section class="row row--team">
+  <article class="panel card" id="founders">
+    <header class="panel__head">
+      <div>
+        <h3>{{ c.founders.eyebrow }}</h3>
+        <p class="sub">{{ c.founders.titleStart }} {{ c.founders.titleHighlight }}</p>
+      </div>
+    </header>
+    <ul class="people">
+      @for (f of c.founders.items; track f.name; let i = $index) {
+        <li>
+          <img [src]="founderPhotos[i]" [alt]="f.name" loading="lazy" />
+          <div>
+            <h4>{{ f.name }}</h4>
+            <span class="pill">{{ f.role }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <article class="contact panel" id="contact">
+    <span class="pill pill--accent"><span class="live"></span>{{ c.contact.eyebrow }}</span>
+    <h3>{{ c.contact.titleStart }} <em>{{ c.contact.titleHighlight }}</em></h3>
+    <p>{{ c.contact.description }}</p>
+    <div class="contact__actions">
+      <a class="btn-sm btn-sm--primary" [href]="'mailto:' + email"><app-icon name="mail" />{{ c.contact.emailCta }}</a>
+      @for (s of socials; track s.href) {
+        <a class="icon-btn" [href]="s.href" [attr.target]="s.href.startsWith('http') ? '_blank' : null" rel="noopener" [attr.aria-label]="s.label">
+          <app-icon [name]="s.icon" />
+        </a>
+      }
+    </div>
+  </article>
+</section>
+
+<footer class="foot">
+  <span>© {{ year }} {{ c.footer.rights }}</span>
+  <span>{{ c.footer.by }}</span>
+</footer>
